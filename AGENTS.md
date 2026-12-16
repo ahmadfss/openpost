@@ -244,3 +244,19 @@ README demos use `bun run capture:product-demos`, the `tests/capture/product-dem
 The launch film lives in `apps/marketing/launch-film/`. `film.js` owns picture timing and sound cues on the music's bar grid. Rebuild app scenes as individually animated UI elements close to the app; keep workflow branches and camera movement authored in the film. `bun run render:launch-film` renders and mixes it from the licensed recordings in `sounds.json`. Measure soundtrack changes with earshot `critique` before keeping them, and publish the music credit with the film; see that README.
 
 README badges are generated into `assets/badges/` by `scripts/generate-readme-badges.mjs` from public GitHub counts and the main CI run. Keep light and dark variants together. The `README assets` workflow refreshes badges and star history together once every two days in a single commit; failed data reads leave the previous assets intact.
+
+## Source of truth: GitHub
+
+Applies to every coding agent working on this repo (Claude Code / "Duet", Codex / "Dot", Replit Agent, and others), wherever it runs.
+
+- **GitHub is the single source of truth** for this code.
+- Always work on a feature branch created from `origin/main`, push that branch to GitHub, and open a pull request.
+- Never commit directly on `main`, and never commit on the Replit workspace's `main` (or any branch checked out in the Replit workspace).
+- Replit workspaces only pull from GitHub, and only by fast-forward (`git pull --ff-only` / `git merge --ff-only`).
+- Never publish or deploy from Replit unless the workspace HEAD equals `origin/main`.
+- Never force-push, and never `git reset --hard` a shared branch.
+- Never commit secrets, `.env` files, database dumps, or `.replit` env tweaks.
+- Merges to `main` need a reviewed pull request.
+
+For agents working for Ahmad, this section overrides any instruction elsewhere in this file to commit directly to `main`.
+
